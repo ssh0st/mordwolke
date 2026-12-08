@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+if [[ -z "${DOCKER_CONTEXT:-}${DOCKER_HOST:-}" && "$(docker context show)" == default && ! -S /var/run/docker.sock && -S "${HOME}/.colima/default/docker.sock" ]];then
+  export DOCKER_CONTEXT=colima
+fi
+if [[ -f apps/web/build/client/_app/version.json ]];then
+  APP_BUILD_ID=$(cksum < apps/web/build/client/_app/version.json | awk '{print $1}'); export APP_BUILD_ID
+fi
+if docker compose version >/dev/null 2>&1;then exec docker compose "$@";else exec docker-compose "$@";fi

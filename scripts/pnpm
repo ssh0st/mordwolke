@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+set -euo pipefail
+if command -v pnpm >/dev/null;then exec pnpm "$@";else exec corepack pnpm "$@";fi

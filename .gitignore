@@ -1,0 +1,60 @@
+# Зависимости и сборки Node.js / SvelteKit
+node_modules/
+.pnpm-store/
+dist/
+.svelte-kit/
+.vite/
+build/
+*.tsbuildinfo
+
+# Локальные настройки и ключи
+.env
+.env.*
+!.env.example
+.envrc
+.npmrc.local
+*.key
+*.p12
+*.pfx
+*.pem
+
+# Файлы стенда и загружаемый дистрибутив Hadoop
+/data/*
+!/data/.gitkeep
+/infrastructure/hadoop/*.tar.gz*
+
+# Кеши Python и результаты тестов
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+test-results/
+playwright-report/
+coverage/
+*.log
+
+# Документация и материалы для сдачи
+/docs/
+*.md
+*.txt
+!requirements*.txt
+*.doc
+*.docx
+*.odt
+*.rtf
+*.pdf
+*.pages
+*.ppt
+*.pptx
+*.odp
+*.xls
+*.xlsx
+*.ods
+/cloud-monitoring.zip
+
+# Временные файлы редакторов
+~$*
+.~lock.*#
+.DS_Store
+.idea/
+.vscode/
